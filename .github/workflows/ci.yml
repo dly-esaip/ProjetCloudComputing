@@ -8,7 +8,7 @@ on:
   pull_request:
 
 env:
-  IMAGE_NAME: ghcr.io/${{ github.actor }}/cloud-platform:latest
+  IMAGE_NAME: ghcr.io/dly-esaip/cloud-platform:latest
 
 jobs:
   tests:
