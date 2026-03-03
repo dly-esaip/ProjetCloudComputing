@@ -2,8 +2,13 @@ name: CI - Tests + Docker Build
 
 on:
   push:
-    branches: ["main", "feature/flask-backend"]
+    branches:
+      - main
+      - feature/*
   pull_request:
+
+env:
+  IMAGE_NAME: ghcr.io/${{ github.repository_owner }}/cloud-platform:latest
 
 jobs:
   tests:
@@ -22,6 +27,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          pip install pytest
 
       - name: Run tests
         run: pytest -v
@@ -43,8 +49,8 @@ jobs:
 
       - name: Build Docker image
         run: |
-          docker build -t ghcr.io/${{ github.repository }}/cloud-platform:latest .
+          docker build -t $IMAGE_NAME .
 
       - name: Push Docker image
         run: |
-          docker push ghcr.io/${{ github.repository }}/cloud-platform:latest
+          docker push $IMAGE_NAME
