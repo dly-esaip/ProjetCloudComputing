@@ -8,7 +8,7 @@ on:
   pull_request:
 
 env:
-  IMAGE_NAME: ghcr.io/${{ github.repository_owner }}/cloud-platform:latest
+  IMAGE_NAME: ghcr.io/${{ github.actor }}/cloud-platform:latest
 
 jobs:
   tests:
@@ -48,9 +48,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build Docker image
-        run: |
-          docker build -t $IMAGE_NAME .
+        run: docker build -t $IMAGE_NAME .
 
       - name: Push Docker image
-        run: |
-          docker push $IMAGE_NAME
+        run: docker push $IMAGE_NAME
