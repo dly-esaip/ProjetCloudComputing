@@ -186,7 +186,7 @@ def readyz():
 
 
 # -------------------------
-# Mini interface web
+# interface web
 # -------------------------
 
 INDEX_HTML = """

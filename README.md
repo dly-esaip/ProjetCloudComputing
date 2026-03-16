@@ -1,6 +1,6 @@
 # Cloud-Native Content Platform
 
-## 📌 Description
+## Description
 
 Plateforme cloud-native permettant la diffusion de contenu statique (événements, actualités, FAQ) via API REST.
 
@@ -8,7 +8,7 @@ Projet réalisé dans le cadre du module Cloud & DevOps.
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 L’application est composée de :
 
@@ -24,7 +24,7 @@ Client → Ingress → Service → Pods Flask → Azure Blob Storage
 
 ---
 
-## 🚀 Fonctionnalités
+## Fonctionnalités
 
 - Lecture de fichiers JSON/YAML depuis Azure Blob Storage
 - Endpoints REST :
@@ -39,7 +39,7 @@ Client → Ingress → Service → Pods Flask → Azure Blob Storage
 
 ---
 
-## 🛠️ Stack technique
+## Stack technique
 
 - Python 3
 - Flask
@@ -49,7 +49,7 @@ Client → Ingress → Service → Pods Flask → Azure Blob Storage
 
 ---
 
-## 🧪 Tests
+## Tests
 
 Tests automatisés avec pytest :
 
@@ -59,7 +59,7 @@ Tests automatisés avec pytest :
 
 ---
 
-## 📦 Exécution locale
+## Exécution locale
 
 ```bash
 pip install -r requirements.txt
