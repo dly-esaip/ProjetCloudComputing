@@ -1,20 +1,21 @@
-name: CI
+name: CI - Tests + Docker Build
 
 on:
   push:
     branches:
       - main
+      - feature/*
+  pull_request:
 
-permissions:
-  contents: read
-  packages: write
+env:
+  IMAGE_NAME: ghcr.io/${{ github.actor }}/cloud-platform:latest
 
 jobs:
-  test-build-push:
+  tests:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Set up Python
@@ -29,19 +30,29 @@ jobs:
           pip install pytest
 
       - name: Run tests
-        run: |
-          PYTHONPATH=. python -m pytest -q
+        run: pytest -v
+
+  docker:
+    needs: tests
+    runs-on: ubuntu-latest
+
+    permissions:
+      packages: write
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v3
         with:
           registry: ghcr.io
-          username: dly-esaip
+          username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and push Docker image
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          tags: ghcr.io/dly-esaip/ProjetCloudComputing:latest
+      - name: Build Docker image
+        run: docker build -t $IMAGE_NAME .
+
+      - name: Push Docker image
+        run: docker push $IMAGE_NAME
